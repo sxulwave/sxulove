@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>sxulove — огонёк и закрытые вопросы для двоих</title>
+  <meta name="description" content="Каждый день один неожиданный вопрос для двоих. Ответ партнёра скрыт, пока не ответишь сам. Открой @sxulove_bot в Telegram.">
+  <meta name="theme-color" content="#0A090F">
+  <meta property="og:title" content="sxulove — огонёк и закрытые вопросы для двоих">
+  <meta property="og:description" content="Каждый день один неожиданный вопрос. Ответ партнёра скрыт, пока не ответишь сам.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://t.me/sxulove_bot">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="sxulove">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="flameGrad" x1="32" y1="60" x2="32" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF2E5B"/>
+              <stop offset="100%" stop-color="#FF9500"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#flameGrad)" d="M32 5c3.2 7.6 2.2 12.2-1.2 16.4 5.8-1.2 10.6-5.4 12.2-11.2 5.6 7.2 8.6 14.4 8.6 21.4 0 12.2-8.8 21.4-19.6 21.4S12.4 43.8 12.4 31.6c0-8.4 4.4-16.2 11.4-21.8 2.2 6.2 5.2 9.8 8.2 11.2C30.2 16.2 29.4 11.2 32 5z"/>
+          <path fill="#fff" d="M32 29.4c1.8 2.6 1.4 4.4-.2 6 2.2-.2 3.8-1.6 4.4-3.6 1.6 2.2 2.4 4.2 2.4 6.2 0 3.4-2.6 6.2-6.6 6.2s-6.6-2.8-6.6-6.2c0-2.4 1.2-4.6 3.2-6.2.6 1.8 1.8 3 3.4 3.8z"/>
+        </svg>
+        <span>sxulove</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="hero-mark">
+            <svg class="logo logo-lg" viewBox="0 0 64 64" aria-hidden="true">
+              <use href="#flameMark"/>
+            </svg>
+            <p class="eyebrow">sxulove</p>
+          </div>
+          <h1 data-i18n="title">Огонёк и закрытые вопросы для двоих</h1>
+          <p class="lead" data-i18n="lead">Каждый день один неожиданный вопрос. Ответ партнёра скрыт, пока не ответишь сам.</p>
+          <a class="btn btn-primary" href="https://t.me/sxulove_bot" target="_blank" rel="noopener">
+            <svg class="tg" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M21.6 4.4 18.9 19c-.2 1-1 1.2-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.4 12.3 1.5 10.8c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.6.2 1.4 1.4z"/>
+            </svg>
+            <span data-i18n="ctaOpen">Открыть @sxulove_bot</span>
+          </a>
+        </div>
+
+        <article class="demo glass" id="demo">
+          <p class="demo-kicker" data-i18n="demoKicker">ВОПРОС ДНЯ</p>
+          <h2 data-i18n="demoQuestion">Что во мне тебя сразу зацепило?</h2>
+          <button type="button" class="lock" id="lockBtn">
+            <span class="lock-icon" id="lockIcon" aria-hidden="true">🔒</span>
+            <span data-i18n="demoLock">Партнёр уже ответил · Нажми, чтобы открыть</span>
+          </button>
+          <div class="answers" id="answers" hidden>
+            <div class="answer">
+              <span data-i18n="demoYou">Ты</span>
+              <p data-i18n="demoAnswerYou">Твоя улыбка, когда думаешь, что никто не смотрит.</p>
+            </div>
+            <div class="answer">
+              <span data-i18n="demoPartner">Партнёр</span>
+              <p data-i18n="demoAnswerPartner">Как ты слушаешь, даже когда молчишь.</p>
+            </div>
+            <div class="streak-badge" id="streakBadge" data-i18n="demoStreak">🔥 СТРИК +1</div>
+            <a class="btn btn-secondary" href="https://t.me/sxulove_bot" target="_blank" rel="noopener" data-i18n="demoCta">Попробовать со своей половинкой</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="block">
+        <h2 class="section-title" data-i18n="howTitle">Как это работает</h2>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <p data-i18n="step1">Кидаешь ссылку половинке или лучшему другу</p>
+          </li>
+          <li>
+            <span>02</span>
+            <p data-i18n="step2">Раз в день отвечаете вслепую на общий вопрос или фото-задание</p>
+          </li>
+          <li>
+            <span>03</span>
+            <p data-i18n="step3">Ответы открываются вместе — растёт общий огонёк и звание пары</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2 class="section-title" data-i18n="packsTitle">Фишки и паки</h2>
+        <div class="packs">
+          <article class="chip glass">
+            <strong data-i18n="packDaily">Ежедневный</strong>
+            <span data-i18n="packDailyHint">бесплатно</span>
+          </article>
+          <article class="chip glass">
+            <strong data-i18n="packDeep">По душам</strong>
+            <span data-i18n="packDeepHint">глубокие вопросы</span>
+          </article>
+          <article class="chip glass">
+            <strong data-i18n="packSpicy">Ночной 18+</strong>
+            <span data-i18n="packSpicyHint">для пар</span>
+          </article>
+          <article class="chip glass">
+            <strong data-i18n="packFriends">Для друзей</strong>
+            <span data-i18n="packFriendsHint">мемные дилеммы</span>
+          </article>
+        </div>
+        <div class="freeze glass">
+          <strong data-i18n="freezeTitle">❄️ Заморозка стрика</strong>
+          <p data-i18n="freezeText">Спасёт огонёк, если забыли ответить до полуночи.</p>
+        </div>
+      </section>
+
+      <section class="final">
+        <a class="btn btn-primary" href="https://t.me/sxulove_bot" target="_blank" rel="noopener" data-i18n="ctaLaunch">Запустить @sxulove_bot в Telegram</a>
+        <button type="button" class="btn btn-ghost" id="copyBtn" data-i18n="ctaCopy">Скопировать @sxulove_bot</button>
+      </section>
+    </main>
+
+    <footer data-i18n="footer">sxulove · Telegram Bot</footer>
+  </div>
+
+  <div class="toast" id="toast" hidden data-i18n="copied">Скопировано!</div>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="flameGradShared" x1="32" y1="60" x2="32" y2="6" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF2E5B"/>
+        <stop offset="100%" stop-color="#FF9500"/>
+      </linearGradient>
+      <g id="flameMark">
+        <path fill="url(#flameGradShared)" d="M32 5c3.2 7.6 2.2 12.2-1.2 16.4 5.8-1.2 10.6-5.4 12.2-11.2 5.6 7.2 8.6 14.4 8.6 21.4 0 12.2-8.8 21.4-19.6 21.4S12.4 43.8 12.4 31.6c0-8.4 4.4-16.2 11.4-21.8 2.2 6.2 5.2 9.8 8.2 11.2C30.2 16.2 29.4 11.2 32 5z"/>
+        <path fill="#fff" d="M32 29.4c1.8 2.6 1.4 4.4-.2 6 2.2-.2 3.8-1.6 4.4-3.6 1.6 2.2 2.4 4.2 2.4 6.2 0 3.4-2.6 6.2-6.6 6.2s-6.6-2.8-6.6-6.2c0-2.4 1.2-4.6 3.2-6.2.6 1.8 1.8 3 3.4 3.8z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
